@@ -11,21 +11,28 @@ export const ProgrammeModal: React.FC<ProgrammeModalProps> = ({ achievements, on
   const unlockedCount = achievements.filter(a => a.unlocked).length;
 
   return (
-    <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div
+      className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="programme-modal-title"
+    >
       <div className="bg-[#211813] border border-[#2A1D17] rounded-2xl max-w-3xl w-full max-h-[85vh] flex flex-col shadow-2xl overflow-hidden">
         {/* Header */}
         <div className="p-6 border-b border-[#2A1D17] flex items-center justify-between shrink-0 bg-[#15110E]">
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 rounded-xl bg-[#2A1D17] border border-[#C9A45C]/40 flex items-center justify-center text-[#C9A45C]">
-              <Award className="w-5 h-5" />
+              <Award className="w-5 h-5" aria-hidden="true" />
             </div>
             <div>
-              <h2 className="text-xl font-serif text-[#F1E7D5]">Detective Programme & Achievements</h2>
+              <h2 id="programme-modal-title" className="text-xl font-serif text-[#F1E7D5]">Detective Programme & Achievements</h2>
               <span className="text-xs font-mono text-[#C9A45C]">Unlocked: {unlockedCount} of {achievements.length} Tickets</span>
             </div>
           </div>
           <button
+            type="button"
             onClick={onClose}
+            aria-label="Close Detective Programme"
             className="p-2 text-[#B8A998] hover:text-[#F1E7D5] rounded-lg bg-[#0A0908] border border-[#2A1D17]"
           >
             <X className="w-4 h-4" />

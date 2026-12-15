@@ -7,23 +7,36 @@ interface ShortcutsModalProps {
 
 export const ShortcutsModal: React.FC<ShortcutsModalProps> = ({ onClose }) => {
   const shortcuts = [
-    { key: 'J / ArrowDown', desc: 'Navigate to next chapter' },
-    { key: 'K / ArrowUp', desc: 'Navigate to previous chapter' },
-    { key: 'F', desc: 'Mark clue payoff / resolve evidence' },
-    { key: 'X', desc: 'Set aside item or red herring' },
+    { key: 'J / ArrowDown', desc: 'Navigate to next chapter or clue' },
+    { key: 'K / ArrowUp', desc: 'Navigate to previous chapter or clue' },
+    { key: 'Left / Right', desc: 'Step backward or forward between chapters' },
+    { key: 'Enter', desc: 'Open selected clue in manuscript' },
+    { key: 'F', desc: 'Mark selected clue as payoff / resolved' },
+    { key: 'X', desc: 'Set aside clue or mark misdirection' },
+    { key: '/', desc: 'Search across chapters, clues, and warnings' },
     { key: '?', desc: 'Open keyboard shortcuts guide' },
-    { key: 'Esc', desc: 'Close dialogs and modals' }
+    { key: 'Esc', desc: 'Close dialogs and drawers' }
   ];
 
   return (
-    <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div
+      className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="shortcuts-modal-title"
+    >
       <div className="bg-[#211813] border border-[#2A1D17] rounded-2xl max-w-md w-full p-6 shadow-2xl space-y-6">
         <div className="flex items-center justify-between pb-4 border-b border-[#2A1D17]">
           <div className="flex items-center gap-2">
-            <Terminal className="w-5 h-5 text-[#C9A45C]" />
-            <h3 className="text-lg font-serif text-[#F1E7D5]">Keyboard Shortcuts</h3>
+            <Terminal className="w-5 h-5 text-[#C9A45C]" aria-hidden="true" />
+            <h3 id="shortcuts-modal-title" className="text-lg font-serif text-[#F1E7D5]">Keyboard Shortcuts</h3>
           </div>
-          <button onClick={onClose} className="p-1 text-[#B8A998] hover:text-[#F1E7D5]">
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label="Close Keyboard Shortcuts"
+            className="p-1 text-[#B8A998] hover:text-[#F1E7D5]"
+          >
             <X className="w-4 h-4" />
           </button>
         </div>
