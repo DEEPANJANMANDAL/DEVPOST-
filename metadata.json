@@ -1,0 +1,7 @@
+{
+  "name": "Chekhov's Gunners",
+  "description": "An intelligent manuscript detective that finds every planted clue, follows every red herring, and checks whether your final reveal truly earns its moment.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
+
